@@ -43,6 +43,7 @@ export const INI = [
   `error_append_string="${E1}"`,
   'allow_url_fopen=0',
   'allow_url_include=0',
+  'disable_classes=Vrzno',
   'memory_limit=64M',
   'disable_functions=exec,shell_exec,system,passthru,proc_open,popen,pcntl_exec,dl,putenv,mail,' +
     'fsockopen,pfsockopen,stream_socket_client,stream_socket_server,curl_init,curl_exec,curl_multi_exec,' +
