@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { friendly, RULES, ES_ERRORS } from '../src/errors';
-import { buildSource, parseError } from '../src/php-core';
-import { runPhp } from './harness';
+import { buildSource, parseError, runOn } from '../src/php-core';
+import { runPhp, newPhp } from './harness';
 
 // Real PHP 8.4 snippets -> the friendly kind they must map to.
 const SNIPPETS: [string, string][] = [
@@ -101,5 +101,13 @@ describe('php core', () => {
   it('buildSource and parseError', () => {
     expect(buildSource('<?php echo 1;', '$x')).toContain('json_encode');
     expect(parseError('Warning: Undefined variable $x in php-wasm run script on line 3')).toEqual({ name: 'Warning', message: 'Undefined variable $x', line: 3 });
+  });
+});
+
+describe('php-wasm JS bridge is closed', () => {
+  it('Vrzno cannot be constructed or used', async () => {
+    const r = await runOn(newPhp, '<?php $v = new Vrzno(); var_dump(get_class_methods("Vrzno"));', {});
+    expect(r.warnings?.[0]?.message).toMatch(/disabled for security/);
+    expect(r.logs.map((l) => l.text).join('\n')).toMatch(/array\(0\)/);
   });
 });
