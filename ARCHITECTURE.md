@@ -13,12 +13,16 @@
 | Layer | What it does |
 | --- | --- |
 | Interpreter | PHP runs inside WebAssembly with an in-memory file system; it cannot reach the page, the disk or the network. |
-| php.ini | `disable_functions` removes shell (exec, system, proc_open...), sockets/curl, file reads/writes, `ini_set`, and the php-wasm JS bridge (`vrzno_*`). `allow_url_fopen=0`. |
+| php.ini | `disable_functions` removes shell (exec, system, proc_open...), sockets/curl, file reads/writes, `ini_set`, and the php-wasm JS bridge: the `vrzno_*` functions and the `Vrzno` class (`disable_classes`, so `new Vrzno()` gives an empty, inert object). `allow_url_fopen=0`, `allow_url_include=0`. |
 | Worker | No DOM, cookies or page storage. Worker CSP: `script-src 'self' 'wasm-unsafe-eval'` (needed to compile wasm, no JS eval), `connect-src 'self'` (only to fetch `/php.wasm`). |
 | Page CSP | `default-src 'none'`, no `unsafe-*`, `frame-ancestors 'none'`. |
 | Limits | 400 output lines, 20k chars of code, 5 s worker timeout. php-wasm has no Zend memory manager, so `memory_limit` is not enforced; a runaway allocation ends in a wasm out-of-memory crash, caught and shown as a friendly error, or in the timeout. |
 
-`test/headers.test.ts` fails CI if either CSP loosens; `test/errors.test.ts` checks the disabled functions really are gone.
+`test/headers.test.ts` fails CI if either CSP loosens; `test/errors.test.ts` checks the disabled functions and the `Vrzno` bridge really are gone.
+
+## Pre-release security review
+
+Reviewed on 2026-12-21 by DeepSeek (a different AI from the one that wrote the code), 12 points. Fixed: `Vrzno` class reachable (now disabled, with a test), GitHub Actions pinned to commit SHAs, `bun audit` fails on moderate advisories. Checked and fine: lockfile already on vite 7.3.8 and vitest 4.1.12; `php://filter` includes fail (no file functions, empty in-memory FS). Kept on purpose: `display_errors=1`, because showing the learner's own PHP errors is the whole point of the course; they only contain the learner's code and run in their own browser. No secrets, uploads, backend, CORS or rate-limit surface.
 
 ## UI languages (i18n)
 
