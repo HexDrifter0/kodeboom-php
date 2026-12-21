@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kodeboom-php.pages.dev/sitemap.xml
