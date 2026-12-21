@@ -128,7 +128,7 @@ body {
 .log::before { content: '› '; color: var(--boom); }
 .log-warn { color: var(--warn); }
 .log-error { color: var(--err); }
-.console:empty::before { content: 'Aquí sale lo que escribas con console.log()'; color: var(--muted); font-family: var(--body); }
+.console:empty::before { content: 'echo "…"; → ▯'; color: var(--muted); font-family: var(--body); }
 .preview-stage { padding: 14px; display: grid; gap: 10px; justify-items: start; min-height: 120px; }
 .preview-stage h1 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 2rem; }
 .preview-stage button { font: 700 1rem var(--body); border: var(--line); border-radius: 10px; padding: 8px 14px; background: var(--sun); cursor: pointer; box-shadow: 3px 3px 0 var(--ink); color: var(--on-sun); }
